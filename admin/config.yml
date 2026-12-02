@@ -5,6 +5,9 @@ backend:
   name: github
   repo: winxsolutions7075-web/winx-website
   branch: main
+  # Sign-in goes through our own small login functions (netlify/functions/auth.mjs and callback.mjs)
+  base_url: https://winx-website.netlify.app
+  auth_endpoint: api/auth
   commit_messages:
     update: "Admin: update {{slug}}"
 

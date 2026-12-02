@@ -34,14 +34,18 @@ You need two free accounts: **GitHub** (stores the website files) and **Netlify*
 4. Your site is now live at a free address like `winx-solutions.netlify.app`. You can rename it under **Site configuration → Change site name**, and connect a custom domain later.
 
 ### 3. Turn on the admin panel (only you can log in)
-1. On GitHub: **Settings → Developer settings → OAuth Apps → New OAuth App**
-   - Homepage URL: your Netlify address
-   - Authorization callback URL: `https://api.netlify.com/auth/done`
-   - Click **Register**, then **Generate a new client secret**. Keep this page open.
-2. On Netlify: **Site configuration → Access & security → OAuth → Install provider → GitHub**. Paste the Client ID and Secret.
-3. In `admin/config.yml`, replace `YOUR-GITHUB-USERNAME` with your GitHub username. You can edit the file directly on GitHub.
-4. Visit `your-site.netlify.app/admin` and click **Login with GitHub**.
-   Only GitHub accounts with access to your repository can make changes. Visitors never see the admin panel.
+The admin panel is at `/admin` (for example `https://winx-website.netlify.app/admin`). Logging in uses GitHub, through two small functions in `netlify/functions` (`auth.mjs` and `callback.mjs`). Only the GitHub accounts listed in the `ADMIN_GITHUB_USERS` setting can get in (default: `winxsolutions7075-web`).
+1. On GitHub: **Settings → Developer settings → OAuth Apps → New OAuth App** (direct link: https://github.com/settings/applications/new)
+   - Application name: `WinX admin`
+   - Homepage URL: `https://winx-website.netlify.app`
+   - Authorization callback URL: `https://winx-website.netlify.app/api/callback`
+   - Click **Register application**, then **Generate a new client secret**. Never share or screenshot the secret.
+2. On Netlify → Environment variables, add two variables:
+   - `GITHUB_CLIENT_ID` = the Client ID (tick "Contains secret values" is optional for this one)
+   - `GITHUB_CLIENT_SECRET` = the client secret (**tick "Contains secret values"**)
+3. Redeploy (push any change to GitHub, or use Netlify's deploy option).
+4. Visit `/admin` and click **Login with GitHub**.
+If you ever use a different web address (for example your own domain), update the callback URL in the GitHub OAuth App and `base_url` in `admin/config.yml`.
 
 ### 4. Get contact-form messages in your Gmail (required — the form won't send until this is done)
 The contact form sends through a small server-side function (`netlify/functions/contact.mjs`) and an email service called **Resend**. Your key stays secret on the server. It is never in the website code.
