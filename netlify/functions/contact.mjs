@@ -6,7 +6,8 @@
 //
 //   RESEND_API_KEY     your Resend API key (starts with "re_")
 //   CONTACT_TO_EMAIL   the inbox that should receive messages, e.g. winxsolutions7075@gmail.com
-//   CONTACT_FROM       (optional) sender shown in your inbox. Default: "WinX Website <onboarding@resend.dev>"
+//   CONTACT_FROM       (optional) the sending ADDRESS, once you verify your own domain in Resend, e.g.
+//                      contact@yourdomain.com. Default: onboarding@resend.dev
 
 const LIMITS = { name: 80, email: 120, subject: 150, message: 4000 };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -51,17 +52,29 @@ export default async function handler(req) {
     return json(503, { ok: false, error: 'not_configured' });
   }
 
+  // How the email looks in your inbox:
+  //   From:     the visitor's NAME (on the sending address below)
+  //   Reply-To: the visitor's EMAIL — pressing Reply in Gmail writes to them
+  //   Subject:  exactly what the visitor typed
+  //   Body:     only their message
+  // The sending address has to belong to a domain verified with Resend (the free test address is
+  // onboarding@resend.dev). Mail that claims to come from someone else's address is rejected or sent
+  // to spam, so the visitor's own address can only go in Reply-To.
+  const configured = process.env.CONTACT_FROM || '';
+  const fromAddress = configured.match(/<([^>]+)>/)?.[1] || configured || 'onboarding@resend.dev';
+  const displayName = name.replace(/[<>",;:@\\()[\]]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60) || 'Website visitor';
+
   let res;
   try {
     res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        from: process.env.CONTACT_FROM || 'WinX Website <onboarding@resend.dev>',
+        from: `${displayName} <${fromAddress}>`,
         to: [to],
-        reply_to: email, // hitting "Reply" in Gmail answers the visitor
-        subject: `[WinX Website] ${subject}`,
-        text: `New message from the WinX Solutions website\n\nName: ${name}\nEmail: ${email}\nSubject: ${subject}\n\n${message}\n`,
+        reply_to: email,
+        subject,
+        text: `${message}\n`,
       }),
     });
   } catch (err) {
