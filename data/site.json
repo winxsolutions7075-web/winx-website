@@ -1,0 +1,21 @@
+{
+  "channel": {
+    "name": "WinX Solutions",
+    "handle": "@WinXSolutions",
+    "url": "https://www.youtube.com/@WinXSolutions",
+    "tagline": "Tutorials That Actually WORK!",
+    "email": "winxsolutions7075@gmail.com"
+  },
+  "featuredVideo": "ziXY2OsbB8I",
+  "trustBadge": "Trusted by 1M+ PC Users",
+  "stats": { "subscribers": "", "videos": "", "views": "4.5 Million" },
+  "about": "I'm Abdullah the creator behind WinX Solutions, a technology-focused platform built on one simple belief: tutorials should do more than just explain things. They should WORK.",
+  "partners": ["Wondershare Filmora", "KeysFan", "EaseUS", "Clever AI", "MuMu Player", "LDPlayer", "HitPaw", "Rephrasy"],
+  "videoCategories": [
+    { "name": "Emulators", "keywords": ["emulator", "bluestacks", "ldplayer", "ld player", "mumu", "gameloop", "memu", "android apps on pc", "android games on pc", "apk", "play store", "playstore"] },
+    { "name": "Free Software", "keywords": ["software", "free vpn", "screen recorder", "screen recording", "video editing", "alternatives", "ai humanizer", "upscaler", "free tool", "windows app"] },
+    { "name": "PC Tips", "keywords": ["how to", "tips", "trick", "fix", "recover", "speed up", "install", "without any emulator"] },
+    { "name": "Reviews", "keywords": ["review", " vs ", "really that good", "full test", "the best free", "no.1", "is here", "i found"] },
+    { "name": "Free Games", "keywords": ["free racing", "racing games", "free pc games", "free games", "pubg", "gaming"] }
+  ]
+}

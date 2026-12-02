@@ -1,0 +1,52 @@
+{
+  "posts": [
+    {
+      "slug": "enable-virtualization-vt",
+      "title": "How to Enable Virtualization (VT) for a Faster Emulator",
+      "date": "2026-11-28",
+      "category": "Emulators",
+      "excerpt": "The single biggest speed boost for any Android emulator — and most PCs ship with it turned off.",
+      "body": "If your emulator feels slow, stutters, or shows a **\"VT is disabled\"** warning, this is the fix. Virtualization lets the emulator use your CPU directly, and it can make it **2–3× faster**.\n\n## Step 1: Check if it's already on\n\n1. Press **Ctrl + Shift + Esc** to open Task Manager.\n2. Go to the **Performance** tab and click **CPU**.\n3. Look for **Virtualization: Enabled** at the bottom right.\n\nIf it says *Enabled*, you're done. If it says *Disabled*, continue.\n\n## Step 2: Open your BIOS\n\n1. Restart your PC.\n2. While it starts, keep tapping the BIOS key. It's usually **F2**, **Del**, **F10** or **Esc** (it depends on the brand).\n3. Can't catch it? On Windows 10/11 go to **Settings → System → Recovery → Advanced startup → Restart now → Troubleshoot → Advanced options → UEFI Firmware Settings**.\n\n## Step 3: Turn it on\n\nLook under **Advanced**, **CPU Configuration** or **Security** for one of these names:\n\n- **Intel:** Intel Virtualization Technology / VT-x\n- **AMD:** SVM Mode / AMD-V\n\nSet it to **Enabled**, then press **F10** to save and exit.\n\n## Still slow?\n\nSome emulators clash with Windows' own Hyper-V. If your emulator asks you to, search **\"Turn Windows features on or off\"** and untick **Hyper-V** — or simply pick an emulator that supports it. Not sure which emulator fits your PC? Try the **[Emulator Finder](/finder.html)**."
+    },
+    {
+      "slug": "emulator-lagging-fixes",
+      "title": "Android Emulator Lagging? 7 Fixes That Actually Work",
+      "date": "2026-11-20",
+      "category": "Emulators",
+      "excerpt": "Low FPS, stutters and freezes — here's what to change, in the order that helps most.",
+      "body": "Before you give up on your emulator, go through this list. Most lag comes from a few settings.\n\n## 1. Enable Virtualization (VT)\n\nThe biggest fix of all. Follow our **[VT guide](/post.html?slug=enable-virtualization-vt)**.\n\n## 2. Give it the right CPU and RAM\n\nOpen the emulator's settings → **Performance**:\n\n- **4 GB PC RAM:** 2 CPU cores, 2 GB RAM\n- **8 GB PC RAM:** 2–4 cores, 3–4 GB RAM\n- **16 GB+:** 4 cores, 4–6 GB RAM\n\nGiving it *more* than half your RAM makes Windows itself slow — and that makes the emulator lag too.\n\n## 3. Switch the graphics renderer\n\nTry **DirectX** if you have integrated graphics, and **OpenGL/Vulkan** with a dedicated GPU. Switch once, restart, and compare.\n\n## 4. Use your dedicated GPU\n\nOn laptops: **Settings → System → Display → Graphics**, add the emulator's .exe, and set it to **High performance**.\n\n## 5. Lower the in-game settings\n\nDrop the resolution to **1280×720** and the FPS to **60**. You'll barely notice the difference, but your PC will.\n\n## 6. Close background apps\n\nBrowsers with many tabs are the worst offenders. Close them while you play.\n\n## 7. Plug in your laptop\n\nOn battery, Windows throttles your CPU. Plug in and set the power mode to **Best performance**.\n\nStill lagging? Your emulator might just be too heavy for your PC — the **[Emulator Finder](/finder.html)** will suggest a lighter one."
+    },
+    {
+      "slug": "best-emulator-low-end-pc",
+      "title": "Running an Emulator on a Low-End PC (2–4 GB RAM)",
+      "date": "2026-11-12",
+      "category": "Emulators",
+      "excerpt": "Yes, it's possible. Pick the right emulator and these settings, and even old laptops can play.",
+      "body": "A weak PC can still run Android games — you just have to be smart about it.\n\n## Pick a light emulator\n\nOn 2–4 GB of RAM, heavy emulators will crawl. These are the lightest ones I've tested:\n\n- **LDPlayer** — the best balance of speed and features.\n- **MEmu Play** — stable on older CPUs.\n- **SmartGaGa** — for very weak machines.\n\n## Use these settings\n\n- **CPU:** 2 cores\n- **RAM:** 1.5–2 GB\n- **Resolution:** 960×540 or 1280×720\n- **FPS:** 30–40\n- **Graphics:** DirectX\n\n## Free up your PC first\n\n1. Restart your PC before you play.\n2. Close Chrome and other apps.\n3. Disable startup apps: **Task Manager → Startup apps**.\n4. Enable **Virtualization (VT)** — **[here's how](/post.html?slug=enable-virtualization-vt)**.\n\n## Upgrade tip\n\nIf you can upgrade one thing, make it an **SSD**. It makes the emulator (and Windows) load several times faster.\n\nWatch the full test in my video on the **[Videos page](/videos.html?cat=Emulators)**."
+    },
+    {
+      "slug": "recover-deleted-files-windows",
+      "title": "Deleted a File by Mistake? How to Get It Back on Windows",
+      "date": "2026-11-04",
+      "category": "PC Tips",
+      "excerpt": "Even after emptying the Recycle Bin, your file is often still recoverable — if you act fast.",
+      "body": "When you delete a file, Windows doesn't erase it right away — it just marks that space as free. The sooner you try to recover it, the better your chances.\n\n## Rule #1: Stop using that drive\n\nDon't download or save anything new to the same drive. New files can overwrite the deleted one.\n\n## 1. Check the Recycle Bin\n\nOpen it, find your file, right-click → **Restore**.\n\n## 2. Restore a previous version\n\nRight-click the folder the file was in → **Properties → Previous Versions**. This only works if File History or System Protection was turned on.\n\n## 3. Check OneDrive\n\nIf the folder synced to OneDrive, open **onedrive.live.com → Recycle bin**. Deleted files are kept there for 30 days.\n\n## 4. Use a recovery tool\n\nIf none of that works, a recovery tool can scan the drive for deleted files. One I've used is **EaseUS Data Recovery Wizard**, which recovers up to **2 GB for free**.\n\n**Tip:** Save the recovered files to a *different* drive or a USB stick."
+    },
+    {
+      "slug": "download-free-software-safely",
+      "title": "How to Download Free Software Safely (and Avoid Malware)",
+      "date": "2026-10-27",
+      "category": "Free Software",
+      "excerpt": "Fake download buttons and bundled junk are everywhere. Here's how to get the real thing every time.",
+      "body": "Free software is great — free malware isn't. Follow these rules and you'll stay safe.\n\n## 1. Download from the official site\n\nAvoid \"free download\" sites that repackage software. The links on our **[Downloads page](/downloads.html)** point to each tool's official website.\n\n## 2. Watch out for fake buttons\n\nAd-filled pages show several big green **DOWNLOAD** buttons. The real link is usually smaller and shows the program's name. Hover over a link first to check where it goes.\n\n## 3. Read every install screen\n\nInstallers often try to sneak in extra programs or browser toolbars. Pick **Custom install** and untick anything you didn't ask for.\n\n## 4. Scan it\n\nRight-click the file → **Scan with Microsoft Defender**. For a second opinion, upload it to **virustotal.com**.\n\n## 5. Never disable your antivirus\n\nIf a download asks you to turn off your antivirus, it's a red flag. Delete it.\n\nStick to these rules and you can enjoy all the free tools out there without the risk."
+    },
+    {
+      "slug": "speed-up-windows-pc",
+      "title": "7 Quick Ways to Speed Up a Slow Windows PC",
+      "date": "2026-10-18",
+      "category": "PC Tips",
+      "excerpt": "No sketchy \"PC cleaner\" apps needed — just built-in Windows settings.",
+      "body": "A slow PC is usually caused by a few common things. Each of these takes less than two minutes.\n\n## 1. Disable startup apps\n\n**Ctrl + Shift + Esc → Startup apps.** Disable everything you don't need the moment Windows starts.\n\n## 2. Turn on Best performance\n\n**Settings → System → Power** → set Power mode to **Best performance**.\n\n## 3. Free up disk space\n\n**Settings → System → Storage → Temporary files** → remove them. Turn on **Storage Sense** to do this automatically.\n\n## 4. Turn off visual effects\n\nSearch **\"Adjust the appearance and performance of Windows\"** → choose **Adjust for best performance**.\n\n## 5. Update your drivers\n\nGet graphics drivers from NVIDIA, AMD or Intel's official sites — not from random driver-updater apps.\n\n## 6. Check for malware\n\nRun a full scan in **Windows Security → Virus & threat protection**.\n\n## 7. Restart regularly\n\n\"Shut down\" with Fast Startup on isn't a real restart. Use **Restart** at least once a week.\n\nWant more? Check the **PC Tips** section on the **[Videos page](/videos.html?cat=PC%20Tips)**."
+    }
+  ]
+}

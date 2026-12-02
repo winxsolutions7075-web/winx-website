@@ -1,0 +1,118 @@
+# WinX Solutions — admin panel settings (Decap CMS)
+# The admin panel edits the files in this GitHub repository.
+
+backend:
+  name: github
+  repo: winxsolutions7075-web/winx-website
+  branch: main
+  commit_messages:
+    update: "Admin: update {{slug}}"
+
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+collections:
+  - name: content
+    label: Website
+    editor:
+      preview: false
+    files:
+      # ---------------- Downloads + Emulator Finder ----------------
+      - name: tools
+        label: "Downloads & Emulators"
+        file: data/tools.json
+        description: "Every tool on the Downloads page. Emulators here also power the Emulator Finder — change a link here and it updates everywhere."
+        fields:
+          - label: Categories
+            name: categories
+            widget: list
+            hint: "Filter buttons on the Downloads page."
+          - label: Tools
+            name: tools
+            widget: list
+            summary: "{{fields.name}} · {{fields.category}}"
+            collapsed: true
+            fields:
+              - { label: "ID (short, lowercase, no spaces)", name: id, widget: string, hint: "Don't change the IDs of the 6 Finder emulators: mumu, ldplayer, bluestacks, gameloop, memu, googleplaygames" }
+              - { label: Name, name: name, widget: string }
+              - { label: Category, name: category, widget: string, hint: "Must match one of the categories above" }
+              - { label: Short description, name: description, widget: text }
+              - { label: "Download link (affiliate or official)", name: url, widget: string }
+              - { label: Is this an affiliate link?, name: affiliate, widget: boolean, default: false }
+              - { label: Logo, name: logo, widget: image, required: false, hint: "Square PNG/SVG works best. Leave empty to show the first letter." }
+              - { label: "YouTube video ID (optional)", name: video, widget: string, required: false, hint: "The part after watch?v= — e.g. N0NSszNReGc" }
+              - { label: Show on home page, name: featured, widget: boolean, default: false }
+
+      # ---------------- Own software ----------------
+      - name: software
+        label: "My Software"
+        file: data/software.json
+        description: "Software you make yourself. While this list is empty, the Software page shows a 'coming soon' message."
+        fields:
+          - label: Software
+            name: items
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Description, name: description, widget: text }
+              - { label: Download link, name: url, widget: string }
+              - { label: Logo, name: logo, widget: image, required: false }
+              - { label: Screenshot, name: screenshot, widget: image, required: false }
+              - { label: Version, name: version, widget: string, required: false }
+              - { label: "Platform (e.g. Windows 10/11)", name: platform, widget: string, required: false }
+              - { label: "YouTube video ID (optional)", name: video, widget: string, required: false }
+
+      # ---------------- Blog ----------------
+      - name: posts
+        label: "Blog"
+        file: data/posts.json
+        fields:
+          - label: Articles
+            name: posts
+            widget: list
+            summary: "{{fields.date}} · {{fields.title}}"
+            collapsed: true
+            fields:
+              - { label: Title, name: title, widget: string }
+              - { label: "URL name (lowercase-with-dashes)", name: slug, widget: string }
+              - { label: Date, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+              - { label: Category, name: category, widget: select, options: ["Emulators", "PC Tips", "Free Software", "Reviews", "Free Games"] }
+              - { label: Short summary, name: excerpt, widget: text }
+              - { label: Article, name: body, widget: markdown, buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list, quote] }
+
+      # ---------------- Site settings ----------------
+      - name: site
+        label: "Site Settings"
+        file: data/site.json
+        fields:
+          - label: Channel
+            name: channel
+            widget: object
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Handle, name: handle, widget: string }
+              - { label: Channel URL, name: url, widget: string }
+              - { label: Tagline, name: tagline, widget: string }
+              - { label: Contact email, name: email, widget: string }
+          - { label: "Featured video ID (home page)", name: featuredVideo, widget: string, required: false, hint: "Leave empty to automatically feature your most-viewed video." }
+          - { label: "Trust line above the home page headline", name: trustBadge, widget: string, required: false, hint: "e.g. Trusted by 1M+ PC Users. Leave empty to keep the default." }
+          - label: "Channel numbers shown on the home page"
+            name: stats
+            widget: object
+            hint: "Leave a box empty to use the automatic number from YouTube."
+            fields:
+              - { label: "Subscribers (e.g. 13.4K)", name: subscribers, widget: string, required: false }
+              - { label: "Videos (e.g. 46)", name: videos, widget: string, required: false }
+              - { label: "Views (e.g. 4.5 Million)", name: views, widget: string, required: false }
+          - { label: About text, name: about, widget: markdown }
+          - { label: "Partner brands (moving strip)", name: partners, widget: list }
+          - label: Video categories
+            name: videoCategories
+            widget: list
+            summary: "{{fields.name}}"
+            collapsed: true
+            hint: "A video goes into a category when its title contains one of the keywords."
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Keywords, name: keywords, widget: list }
