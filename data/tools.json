@@ -140,7 +140,7 @@
       "category": "Screen Recording"
     },
     {
-      "logo": "",
+      "logo": "/assets/uploads/davinci_resolve_studio.png",
       "name": "DaVinci Resolve",
       "affiliate": false,
       "featured": false,
@@ -228,7 +228,7 @@
       "category": "Game Stores"
     },
     {
-      "logo": "/assets/logos/epic.png",
+      "logo": "/assets/uploads/epic_games_logo.svg.webp",
       "name": "Epic Games Store",
       "affiliate": false,
       "featured": false,
@@ -239,7 +239,7 @@
       "category": "Game Stores"
     },
     {
-      "logo": "",
+      "logo": "/assets/uploads/microsoft_store_logo_dark.svg.webp",
       "name": "Microsoft Store",
       "affiliate": false,
       "featured": false,
