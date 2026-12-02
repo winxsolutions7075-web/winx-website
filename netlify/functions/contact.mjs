@@ -75,6 +75,9 @@ export default async function handler(req) {
         reply_to: email,
         subject,
         text: `${message}\n`,
+        // A unique ID on every email stops Gmail from stacking messages that share a subject and sender
+        // into one conversation (they would otherwise all come from onboarding@resend.dev).
+        headers: { 'X-Entity-Ref-ID': globalThis.crypto.randomUUID() },
       }),
     });
   } catch (err) {
