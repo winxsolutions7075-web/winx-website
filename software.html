@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Software — WinX Solutions</title>
+  <meta name="description" content="Software made by WinX Solutions.">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body data-page="software">
+  <div id="site-header"></div>
+  <main>
+    <section class="page-hero">
+      <div class="grid-bg"></div><div class="glow"></div>
+      <div class="container">
+        <span class="eyebrow"><span class="dot"></span>Made by WinX</span>
+        <h1>WinX Software</h1>
+        <p>Tools I build myself — simple, free of junk, and made to solve real problems.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:20px">
+      <div class="container">
+        <div class="grid grid-3" id="list"></div>
+        <div class="card hidden reveal" id="soon" style="padding:56px 30px;text-align:center;display:grid;gap:14px;justify-items:center;max-width:720px;margin:0 auto">
+          <span class="big-ico" style="width:72px;height:72px;border-radius:20px;display:grid;place-items:center;background:rgba(11,107,242,.12);border:1px solid rgba(11,107,242,.3);color:var(--blue-2)">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>
+          </span>
+          <h2 style="font-size:1.8rem">Something's in the works</h2>
+          <p class="muted" style="max-width:480px">The first WinX tool is on its way. Subscribe on YouTube and you'll be the first to know when it launches.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px">
+            <a class="btn btn-primary" data-subscribe href="#">Get notified on YouTube</a>
+            <a class="btn btn-ghost" href="/downloads.html">Browse free tools</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="/assets/js/main.js"></script>
+  <script>
+    (async () => {
+      const data = await WX.load('software');
+      const items = data?.items || [];
+      if (!items.length) { WX.$('#soon').classList.remove('hidden'); WX.reveal(); return; }
+      const { esc } = WX;
+      WX.$('#list').innerHTML = items.map(s => `
+        <article class="card card-hover tool-card reveal">
+          ${s.screenshot ? `<img src="${esc(s.screenshot)}" alt="" style="border-radius:12px;aspect-ratio:16/9;object-fit:cover">` : ''}
+          <div class="top">${WX.logoTile(s)}<div><h3>${esc(s.name)}</h3><span class="cat">${s.version ? 'v' + esc(s.version) : ''}${s.platform ? ' · ' + esc(s.platform) : ''}</span></div></div>
+          <p>${esc(s.description)}</p>
+          <div class="actions">
+            <a class="btn btn-primary btn-sm" href="${esc(s.url)}" target="_blank" rel="noopener">${WX.ICON.download} Download</a>
+            ${s.video ? `<button class="icon-btn" data-video="${esc(s.video)}" data-title="${esc(s.name)}" aria-label="Watch video">${WX.ICON.yt}</button>` : ''}
+          </div>
+        </article>`).join('');
+      WX.reveal();
+    })();
+  </script>
+</body>
+</html>

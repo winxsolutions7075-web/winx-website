@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Videos — WinX Solutions</title>
+  <meta name="description" content="All WinX Solutions videos: Android emulators, free software, PC tips, reviews and free games.">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body data-page="videos">
+  <div id="site-header"></div>
+  <main>
+    <section class="page-hero">
+      <div class="grid-bg"></div><div class="glow"></div>
+      <div class="container">
+        <span class="eyebrow"><span class="dot"></span><span id="count">Videos</span></span>
+        <h1>Every video, in one place</h1>
+        <p>Pick a topic or search. Click any video to watch it right here.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:20px">
+      <div class="container">
+        <div class="toolbar">
+          <div class="chips" id="chips"></div>
+          <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search videos…" aria-label="Search videos"></label>
+        </div>
+        <div class="grid grid-3" id="list"></div>
+        <div class="empty hidden" id="empty">No videos match that search.</div>
+        <div style="text-align:center;margin-top:40px">
+          <a class="btn btn-ghost" id="yt-link" href="https://www.youtube.com/@WinXSolutions/videos" target="_blank" rel="noopener">See all on YouTube</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="/assets/js/main.js"></script>
+  <script>
+    (async () => {
+      const [site, yt] = await Promise.all([WX.load('site'), WX.load('youtube')]);
+      const list = WX.$('#list');
+      if (!yt) { list.innerHTML = '<p class="empty">Videos could not be loaded.</p>'; return; }
+      WX.$('#yt-link').href = site.channel.url + '/videos';
+      WX.$('#count').textContent = `${yt.channel.videoCount || yt.videos.length} videos`;
+      const videos = yt.videos.map(v => ({ ...v, cats: WX.categorize(v, site) }));
+
+      WX.filterUI({
+        chipsEl: WX.$('#chips'),
+        searchEl: WX.$('#q'),
+        categories: site.videoCategories.map(c => c.name),
+        initial: WX.params().get('cat') || 'All',
+        onChange(cat, q) {
+          const shown = videos.filter(v => (cat === 'All' || v.cats.includes(cat)) && (!q || v.title.toLowerCase().includes(q)));
+          list.innerHTML = shown.map(v => WX.videoCard(v, cat === 'All' ? v.cats : [cat])).join('');
+          WX.$('#empty').classList.toggle('hidden', shown.length > 0);
+          WX.reveal(list);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

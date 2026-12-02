@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — WinX Solutions</title>
+  <meta name="description" content="About WinX Solutions — a technology-focused platform built on the belief that tutorials should actually work.">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body data-page="about">
+  <div id="site-header"></div>
+  <main>
+    <section class="about-intro">
+      <div class="grid-bg"></div><div class="glow" style="top:-300px;left:50%;right:auto;transform:translateX(-50%)"></div>
+      <div class="container">
+        <span class="eyebrow reveal"><span class="dot"></span>About</span>
+        <span class="about-avatar reveal"><img src="/assets/img/logo.svg" alt="WinX Solutions logo"></span>
+        <div class="about-statement reveal" id="bio"></div>
+      </div>
+    </section>
+
+    <section class="brands">
+      <div class="container">
+        <h2>Brands I've Worked With</h2>
+        <div class="brand-row" id="partners"></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container" style="text-align:center">
+        <a class="btn btn-primary" href="/contact.html" style="padding:16px 38px;font-size:1.05rem">Get in Touch</a>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="/assets/js/main.js"></script>
+  <script>
+    (async () => {
+      const site = await WX.load('site');
+      WX.$('#bio').innerHTML = WX.md(site.about);
+      WX.brands(WX.$('#partners'), site.partners);
+    })();
+  </script>
+</body>
+</html>

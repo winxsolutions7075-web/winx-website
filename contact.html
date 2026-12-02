@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — WinX Solutions</title>
+  <meta name="description" content="Contact WinX Solutions for questions, collaborations and sponsorships.">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body data-page="contact">
+  <div id="site-header"></div>
+  <main>
+    <section class="page-hero">
+      <div class="grid-bg"></div><div class="glow"></div>
+      <div class="container">
+        <h1>Contact</h1>
+        <p>Questions, video requests, collaborations or sponsorships — send me a message.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:24px">
+      <div class="contact-wrap">
+        <form class="form" id="contact-form" novalidate>
+          <!-- Spam trap: hidden from people, bots tend to fill it in -->
+          <div class="hidden" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" required maxlength="80" autocomplete="name">
+              <span class="field-err" data-err="name" role="alert"></span>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" required maxlength="120" autocomplete="email">
+              <span class="field-err" data-err="email" role="alert"></span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="subject">Subject / General Question</label>
+            <input id="subject" name="subject" required maxlength="150">
+            <span class="field-err" data-err="subject" role="alert"></span>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required maxlength="4000"></textarea>
+            <span class="field-err" data-err="message" role="alert"></span>
+          </div>
+
+          <div class="form-msg" id="form-msg" role="status" aria-live="polite"></div>
+          <button class="btn btn-primary btn-block" id="send" type="submit">Send Message</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="/assets/js/main.js"></script>
+  <script>
+    (() => {
+      const form = document.getElementById('contact-form');
+      const msg = document.getElementById('form-msg');
+      const btn = document.getElementById('send');
+      const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      let sending = false;       // blocks double-clicks while a request is in flight
+      let lastSent = '';         // blocks re-sending the exact same message
+
+      const setErr = (name, text) => {
+        form.querySelector(`[data-err="${name}"]`).textContent = text || '';
+        form.elements[name].closest('.field').classList.toggle('invalid', !!text);
+      };
+      const validate = d => {
+        const e = {};
+        if (!d.name) e.name = 'Please enter your name.';
+        if (!EMAIL_RE.test(d.email)) e.email = 'Please enter a valid email address.';
+        if (!d.subject) e.subject = 'Please enter a subject.';
+        if (d.message.length < 10) e.message = 'Please write a little more (at least 10 characters).';
+        return e;
+      };
+      const show = (type, html) => { msg.className = 'form-msg ' + type; msg.innerHTML = html; };
+
+      // Clear a field's error as soon as the visitor edits it
+      form.addEventListener('input', e => { if (e.target.name) setErr(e.target.name, ''); });
+
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        if (sending) return;
+        msg.className = 'form-msg';
+
+        const d = Object.fromEntries(['name', 'email', 'subject', 'message', 'company'].map(k => [k, form.elements[k].value.trim()]));
+        const errs = validate(d);
+        ['name', 'email', 'subject', 'message'].forEach(k => setErr(k, errs[k]));
+        if (Object.keys(errs).length) { form.querySelector('.invalid input, .invalid textarea')?.focus(); return; }
+
+        const fingerprint = JSON.stringify([d.email, d.subject, d.message]);
+        if (fingerprint === lastSent) { show('ok', 'You already sent this message — thank you! I\'ll reply soon.'); return; }
+
+        sending = true; btn.disabled = true; btn.textContent = 'Sending…';
+        try {
+          const res = await fetch('/api/contact', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(d),
+          });
+          const out = await res.json().catch(() => ({}));
+          if (res.ok && out.ok) {
+            lastSent = fingerprint;
+            form.reset();
+            show('ok', 'Thank you! Your message was sent — I\'ll get back to you soon.');
+          } else if (res.status === 400 && out.fields) {
+            Object.entries(out.fields).forEach(([k, v]) => setErr(k, v));
+            show('err', 'Please check the highlighted fields and try again.');
+          } else {
+            throw new Error(out.error || res.status);
+          }
+        } catch {
+          const site = await WX.load('site');
+          show('err', `Sorry, your message couldn't be sent right now. Please try again in a moment, or email <a href="mailto:${site.channel.email}" style="text-decoration:underline">${site.channel.email}</a> directly.`);
+        } finally {
+          sending = false; btn.disabled = false; btn.textContent = 'Send Message';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

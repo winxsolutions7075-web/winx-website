@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog — WinX Solutions</title>
+  <meta name="description" content="Short, practical guides for common PC and emulator problems.">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body data-page="blog">
+  <div id="site-header"></div>
+  <main>
+    <section class="page-hero">
+      <div class="grid-bg"></div><div class="glow"></div>
+      <div class="container">
+        <span class="eyebrow"><span class="dot"></span>Blog</span>
+        <h1>Quick fixes &amp; guides</h1>
+        <p>Short, step-by-step answers to the problems I get asked about the most.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:20px">
+      <div class="container">
+        <div class="toolbar">
+          <div class="chips" id="chips"></div>
+          <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search articles…" aria-label="Search articles"></label>
+        </div>
+        <div class="grid grid-3" id="list"></div>
+        <div class="empty hidden" id="empty">No articles match that search.</div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="/assets/js/main.js"></script>
+  <script>
+    (async () => {
+      const data = await WX.load('posts');
+      const posts = [...(data?.posts || [])].sort((a, b) => b.date.localeCompare(a.date));
+      const list = WX.$('#list');
+      WX.filterUI({
+        chipsEl: WX.$('#chips'),
+        searchEl: WX.$('#q'),
+        categories: [...new Set(posts.map(p => p.category))],
+        initial: WX.params().get('cat') || 'All',
+        onChange(cat, q) {
+          const shown = posts.filter(p => (cat === 'All' || p.category === cat) &&
+            (!q || (p.title + ' ' + p.excerpt + ' ' + p.body).toLowerCase().includes(q)));
+          list.innerHTML = shown.map(WX.postCard).join('');
+          WX.$('#empty').classList.toggle('hidden', shown.length > 0);
+          WX.reveal(list);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Article — WinX Solutions</title>
+  <meta name="description" content="A guide from WinX Solutions.">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body data-page="blog">
+  <div id="site-header"></div>
+  <main>
+    <article class="article">
+      <div class="narrow" id="post">
+        <div class="skeleton" style="min-height:400px"></div>
+      </div>
+    </article>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="head-row"><div class="section-head left"><h2 style="font-size:1.6rem">Keep reading</h2></div></div>
+        <div class="grid grid-3" id="more"></div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="/assets/js/main.js"></script>
+  <script>
+    (async () => {
+      const data = await WX.load('posts');
+      const posts = data?.posts || [];
+      const slug = WX.params().get('slug');
+      const p = posts.find(x => x.slug === slug);
+      const box = WX.$('#post');
+      if (!p) {
+        box.innerHTML = `<div class="empty"><h1 style="font-size:2rem;color:var(--text)">Article not found</h1><p style="margin:12px 0 24px">It may have been moved or renamed.</p><a class="btn btn-primary" href="/blog.html">Back to the blog</a></div>`;
+      } else {
+        document.title = `${p.title} — WinX Solutions`;
+        document.querySelector('meta[name=description]').content = p.excerpt;
+        box.innerHTML = `
+          <header class="article-head">
+            <a class="back" href="/blog.html">${WX.ICON.back} All articles</a>
+            <span class="eyebrow" style="justify-self:start"><span class="dot"></span>${WX.esc(p.category)}</span>
+            <h1>${WX.esc(p.title)}</h1>
+            <div class="meta"><span>${WX.fmtDate(p.date)}</span><span class="sep"></span><span>${WX.readTime(p.body)}</span></div>
+          </header>
+          <div class="prose">${WX.md(p.body)}</div>
+          <div class="cta-band" style="margin-top:56px;grid-template-columns:1fr;padding:34px">
+            <div><h2 style="font-size:1.5rem">Prefer to watch?</h2><p>Every week I test new tools and fixes on YouTube.</p></div>
+            <div class="actions"><a class="btn btn-primary" data-subscribe href="#">Subscribe on YouTube</a><a class="btn btn-ghost" href="/videos.html">Browse videos</a></div>
+          </div>`;
+        const site = await WX.load('site');
+        WX.$$('[data-subscribe]', box).forEach(a => { a.href = WX.subscribeUrl(site); a.target = '_blank'; a.rel = 'noopener'; });
+      }
+      WX.$('#more').innerHTML = posts.filter(x => x.slug !== slug).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3).map(WX.postCard).join('');
+      WX.reveal();
+    })();
+  </script>
+</body>
+</html>

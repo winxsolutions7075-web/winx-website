@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emulator Finder — Which Android Emulator Suits Your PC? | WinX Solutions</title>
+  <meta name="description" content="Select your RAM, processor and graphics card and get the Android emulator that runs best on your PC — with recommended settings.">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body data-page="finder">
+  <div id="site-header"></div>
+  <main>
+    <section class="page-hero">
+      <div class="grid-bg"></div><div class="glow"></div>
+      <div class="container">
+        <span class="eyebrow"><span class="dot"></span>Free tool</span>
+        <h1>Emulator <span class="gradient-text">Finder</span></h1>
+        <p>Tell me about your PC and I'll match you with the Android emulator that runs best on it — plus the exact settings to use.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:20px">
+      <div class="container finder">
+        <form class="card finder-form" id="finder-form">
+          <div id="questions"></div>
+          <button class="btn btn-primary btn-block" id="configure" type="submit" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1M5.6 18.4l2.1-2.1m8.6-8.6 2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg>
+            Configure
+          </button>
+          <p class="finder-note">Pick one option in each row to continue.</p>
+        </form>
+
+        <div class="card result" id="result" aria-live="polite">
+          <div class="result-empty">
+            <span class="big-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span>
+            <h3 style="color:var(--text)">Your match will appear here</h3>
+          </div>
+        </div>
+      </div>
+      <p class="disclosure container">Some download links are affiliate links that support the channel at no cost to you. <a href="/legal.html#affiliate">Learn more</a></p>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/finder.js"></script>
+</body>
+</html>

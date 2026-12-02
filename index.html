@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WinX Solutions — Tutorials That Actually WORK!</title>
+  <meta name="description" content="Android emulators, the best free software, PC tips & tricks and honest reviews from the WinX Solutions YouTube channel. Find the right emulator for your PC in seconds.">
+  <meta property="og:title" content="WinX Solutions — Tutorials That Actually WORK!">
+  <meta property="og:description" content="Android emulators, free software, PC tips and honest reviews.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body data-page="index">
+  <div id="site-header"></div>
+
+  <main>
+    <!-- HERO: headline + plain-text channel stats -->
+    <section class="hero hero-center">
+      <div class="grid-bg"></div><div class="glow" style="top:-300px;left:50%;right:auto;transform:translateX(-50%)"></div>
+      <div class="container">
+        <span class="trust reveal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.2 7.5 9.5 4.3-1.3 7.5-5 7.5-9.5V6L12 3Z"/><path d="m8.8 12.2 2.3 2.3 4.2-4.6"/></svg><span id="trust-text">Trusted by 1M+ PC Users</span></span>
+        <h1 class="reveal">Tutorials That Actually <span class="gradient-text">WORK!</span></h1>
+        <div class="hero-actions reveal">
+          <a class="btn btn-primary" id="yt-cta" href="https://www.youtube.com/@WinXSolutions" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z"/></svg> Watch on YouTube</a>
+          <a class="btn btn-ghost" href="/software.html">Browse Software</a>
+        </div>
+        <div class="hero-stats reveal" id="stats" aria-label="Channel statistics"></div>
+      </div>
+    </section>
+
+    <!-- FEATURED VIDEO -->
+    <section class="section featured-section">
+      <div class="featured-stage">
+        <div class="featured reveal" id="featured">
+          <div class="player skeleton" style="min-height:0"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BRANDS -->
+    <section class="brands">
+      <div class="container">
+        <h2 class="reveal">Brands I've Worked With</h2>
+        <div class="brand-row reveal" id="brands"></div>
+      </div>
+    </section>
+
+    <!-- EMULATOR FINDER CTA -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-band finder-band reveal">
+          <span class="finder-ico" aria-hidden="true"><img src="/assets/img/bot.png" alt="" width="240" height="182"></span>
+          <span class="finder-divider" aria-hidden="true"></span>
+          <div class="finder-text">
+            <h2><span class="gradient-text">Looking</span> for the Best Emulator</h2>
+            <p>Enter a few key details and get an emulator made for your PC in seconds.</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="/finder.html">Find Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT I COVER -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow"><span class="dot"></span>What I cover</span>
+          <h2>Everything to get more out of your PC</h2>
+        </div>
+        <div class="grid grid-5" id="topics"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="/assets/js/main.js"></script>
+  <script>
+    (async () => {
+      const [site, yt] = await Promise.all(['site', 'youtube'].map(WX.load));
+      const { esc } = WX;
+
+      // Channel stats as plain text. A manual number in Site Settings (stats) wins over the automatic count.
+      const o = site.stats || {};
+      const c = yt?.channel || {};
+      const subs = o.subscribers || c.subscribersText || '';
+      const vids = o.videos || c.videoCount || yt?.videos.length || '';
+      const views = o.views || (c.totalViews ? WX.shortNum(c.totalViews) + '+' : '');
+      // "4.5 Million" -> big "4.5" with a small "Million"; "13.4K" stays whole
+      const big = n => { const m = String(n).match(/^(\S+)\s+(.+)$/); return m ? `${esc(m[1])}<small>${esc(m[2])}</small>` : esc(n); };
+      WX.$('#stats').innerHTML = [[subs, 'Subscribers'], [vids, 'Videos'], [views, 'Views']]
+        .filter(([n]) => n)
+        .map(([n, l]) => `<div class="stat-item"><b>${big(n)}</b><span>${l}</span></div>`).join('');
+
+      // Trust line + YouTube button come from Site Settings
+      if (site.trustBadge) WX.$('#trust-text').textContent = site.trustBadge;
+      WX.$('#yt-cta').href = site.channel.url;
+
+      // Brands
+      WX.brands(WX.$('#brands'), site.partners);
+
+      // Featured video: chosen in the admin panel, otherwise the most-viewed one
+      const box = WX.$('#featured');
+      if (yt && yt.videos.length) {
+        const v = yt.videos.find(x => x.id === site.featuredVideo) || [...yt.videos].sort((a, b) => b.views - a.views)[0];
+        const player = WX.$('.player', box); player.classList.remove('skeleton');
+        WX.liteEmbed(player, v);   // just the player — no title, views, date or button underneath
+      } else {
+        WX.$('.featured-section').remove();
+      }
+
+      // What I cover
+      const topics = [
+        ['Emulators', 'phone', 'Run Android games & apps on any PC — tested and ranked.'],
+        ['Free Software', 'box', 'The best free tools so you never pay for what you don\'t need.'],
+        ['PC Tips', 'bulb', 'Quick fixes and tricks to make Windows faster and easier.'],
+        ['Reviews', 'star', 'Honest, hands-on reviews — the good and the bad.'],
+        ['Free Games', 'pad', 'Great free PC games and where to get them legally.'],
+      ];
+      WX.$('#topics').innerHTML = topics.map(([name, icon, text]) => `
+        <a class="card card-hover topic reveal" href="/videos.html?cat=${encodeURIComponent(name)}">
+          <span class="ico">${WX.ICON[icon]}</span><h3>${name}</h3><p>${text}</p>
+        </a>`).join('');
+
+      WX.reveal();
+    })();
+  </script>
+</body>
+</html>
